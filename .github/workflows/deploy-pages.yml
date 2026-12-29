@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'drag-night-stage4.3-garage-upgrade-visual.zip'
+      - 'assets/models/cars/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -42,9 +43,13 @@ jobs:
             find extracted -maxdepth 3 -type f | head -80
             exit 1
           fi
+          if [ -d assets/models/cars ]; then
+            mkdir -p public/assets/models/cars
+            cp -R assets/models/cars/. public/assets/models/cars/
+          fi
           test -f public/index.html
           echo "Published files:"
-          find public -maxdepth 3 -type f | sort | head -100
+          find public -maxdepth 4 -type f | sort | head -120
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
