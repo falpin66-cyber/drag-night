@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'drag-night-stage3.zip'
+      - 'drag-night-stage4.2.1-wheel-hotfix.zip'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -32,7 +32,7 @@ jobs:
       - name: Extract game project
         run: |
           mkdir -p extracted public
-          unzip -q drag-night-stage3.zip -d extracted
+          unzip -q drag-night-stage4.2.1-wheel-hotfix.zip -d extracted
           if [ -f extracted/drag-night/index.html ]; then
             cp -R extracted/drag-night/. public/
           elif [ -f extracted/index.html ]; then
