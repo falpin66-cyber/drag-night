@@ -52,6 +52,8 @@ jobs:
           node --check public/src/vehicle/CarData.js
           node --check public/src/vehicle/DragCarModel.js
           node --check public/src/vehicle/GlbCar.js
+          echo "=== RX7 CATALOG / MODEL / GLB LOADER SOURCE AUDIT ==="
+          grep -n -E "rx7|rajawali|wheel_|GLTFLoader|loadAsync|\.load\(" public/src/vehicle/CarData.js public/src/vehicle/DragCarModel.js public/src/vehicle/GlbCar.js | head -120 || true
           test -f public/assets/models/cars/rx7.glb
           test -f public/index.html
           echo "Published files:"
